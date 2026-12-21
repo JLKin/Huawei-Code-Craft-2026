@@ -1,4 +1,4 @@
-# Polygon separation · Huawei Code Craft 2026
+# 2026华为软件精英挑战赛 · Huawei Code Craft 2026
 
 [中文](../README.md) · [Preliminary](../src/preliminary.cpp) · [Semifinal](../src/semifinal.cpp) · [21 snapshots](../archive)
 
