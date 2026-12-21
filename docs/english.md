@@ -17,6 +17,12 @@ The [input](../examples/squares.in) supplies vertex counts, both vertex lists, a
 
 On AVX2-capable x86 machines, compile the semifinal source again with `-mavx2 -o semifinal-avx2` and append `./semifinal-avx2` to the test command. The script checks nine expected answers and compares scalar and vector output for 961 translations.
 
+## What changed between two submissions?
+
+[Run the triangle experiment](retrospective.md#复现命令) · [Read the full walkthrough in Chinese](retrospective.md)
+
+For two complementary right triangles we tested 40,401 translations. The original preliminary V6 returned zero for all 19,701 overlapping positions. Negating one condition in the convex query resolved all of them on this grid. V7 separated every pair but moved B unnecessarily in 19,900 cases. The [test](../tests/triangles.py) checks strict geometric overlap using integer coordinates. These are local measurements on one shape pair, independent of contest scores.
+
 ## Limits and provenance
 
 Each query takes constant time. Bounding boxes can overlap even when polygons are disjoint, so the displacement may be unnecessary or longer than the true minimum. Five-decimal rounding also limits precision. For a different approach, explore the [Minkowski sum and BVH implementation](../archive/preliminary/contest/06-671930.cpp).
